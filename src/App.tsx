@@ -12,16 +12,38 @@ import { AuthModal } from './components/AuthModal';
 import { PwaStatus } from './components/PwaControls';
 import { PageShellSkeleton } from './components/Skeletons';
 
-const Catalog = lazy(() => import('./pages/Catalog').then(m => ({ default: m.Catalog })));
-const ProductDetails = lazy(() => import('./pages/ProductDetails').then(m => ({ default: m.ProductDetails })));
-const Checkout = lazy(() => import('./pages/Checkout').then(m => ({ default: m.Checkout })));
-const OrderSuccess = lazy(() => import('./pages/OrderSuccess').then(m => ({ default: m.OrderSuccess })));
-const OrderTracking = lazy(() => import('./pages/OrderTracking').then(m => ({ default: m.OrderTracking })));
-const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
-const Profile = lazy(() => import('./pages/Profile').then(m => ({ default: m.Profile })));
-const ShoppingPages = lazy(() => import('./pages/ShoppingPages').then(m => ({ default: m.ShoppingPages })));
-const PolicyPage = lazy(() => import('./pages/PolicyPage').then(m => ({ default: m.PolicyPage })));
-const PointsPage = lazy(() => import('./pages/PointsPage').then(m => ({ default: m.PointsPage })));
+function lazyWithRetry<T extends React.ComponentType<any>>(factory: () => Promise<{ default: T }>) {
+  return lazy(async () => {
+    try {
+      return await factory();
+    } catch (err: any) {
+      const msg = String(err?.message || err || '');
+      const isChunkError = /Failed to fetch dynamically imported module|ChunkLoadError|Importing a module script failed/i.test(msg);
+      if (isChunkError && typeof window !== 'undefined') {
+        try {
+          const last = Number(window.sessionStorage?.getItem('jood_chunk_reload_at') || 0);
+          if (!last || Date.now() - last > 20_000) {
+            window.sessionStorage?.setItem('jood_chunk_reload_at', String(Date.now()));
+            window.location.reload();
+            return new Promise<{ default: T }>(() => {});
+          }
+        } catch {}
+      }
+      throw err;
+    }
+  });
+}
+
+const Catalog = lazyWithRetry(() => import('./pages/Catalog').then(m => ({ default: m.Catalog })));
+const ProductDetails = lazyWithRetry(() => import('./pages/ProductDetails').then(m => ({ default: m.ProductDetails })));
+const Checkout = lazyWithRetry(() => import('./pages/Checkout').then(m => ({ default: m.Checkout })));
+const OrderSuccess = lazyWithRetry(() => import('./pages/OrderSuccess').then(m => ({ default: m.OrderSuccess })));
+const OrderTracking = lazyWithRetry(() => import('./pages/OrderTracking').then(m => ({ default: m.OrderTracking })));
+const AdminDashboard = lazyWithRetry(() => import('./pages/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+const Profile = lazyWithRetry(() => import('./pages/Profile').then(m => ({ default: m.Profile })));
+const ShoppingPages = lazyWithRetry(() => import('./pages/ShoppingPages').then(m => ({ default: m.ShoppingPages })));
+const PolicyPage = lazyWithRetry(() => import('./pages/PolicyPage').then(m => ({ default: m.PolicyPage })));
+const PointsPage = lazyWithRetry(() => import('./pages/PointsPage').then(m => ({ default: m.PointsPage })));
 
 export const App: React.FC = () => {
   const { currentTab, isOfflineCatalog } = useStore();

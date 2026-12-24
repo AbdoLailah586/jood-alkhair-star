@@ -34,6 +34,11 @@ function shouldIgnoreRuntimeMessage(message: string, filename = ''): boolean {
   if (/^Script error\.?$/i.test(msg) && !filename) return true;
   if (/ResizeObserver loop (limit exceeded|completed with undelivered notifications)/i.test(msg)) return true;
   if (/Failed to fetch dynamically imported module|ChunkLoadError/i.test(msg)) {
+    // Allow main.tsx / App.tsx auto-reload to recover from deploy chunk rotation silently once
+    try {
+      const lastReload = Number(window.sessionStorage?.getItem('jood_chunk_reload_at') || 0);
+      if (!lastReload || Date.now() - lastReload > 20_000) return true;
+    } catch {}
     return false;
   }
   return false;
@@ -168,12 +173,32 @@ export function initClientWatchdog(): () => void {
   }
 
   let lcpObserver: PerformanceObserver | null = null;
+  let lcpFinalized = false;
+  const stopLcp = () => {
+    if (lcpFinalized) return;
+    lcpFinalized = true;
+    try { lcpObserver?.disconnect(); } catch {}
+    window.removeEventListener('pointerdown', stopLcp);
+    window.removeEventListener('keydown', stopLcp);
+    window.removeEventListener('scroll', stopLcp);
+    document.removeEventListener('visibilitychange', onVisChange);
+  };
+  const onVisChange = () => {
+    if (document.visibilityState === 'hidden') stopLcp();
+  };
+  const lcpCutoffTimer = window.setTimeout(stopLcp, 25_000);
   if (typeof PerformanceObserver !== 'undefined') {
     try {
+      window.addEventListener('pointerdown', stopLcp, { once: true, passive: true });
+      window.addEventListener('keydown', stopLcp, { once: true, passive: true });
+      window.addEventListener('scroll', stopLcp, { once: true, passive: true });
+      document.addEventListener('visibilitychange', onVisChange);
       lcpObserver = new PerformanceObserver((list) => {
+        if (lcpFinalized || document.visibilityState !== 'visible') return;
         const entries = list.getEntries();
         const last = entries[entries.length - 1];
-        if (last && last.startTime >= SLOW_LCP_THRESHOLD_MS) {
+        if (last && last.startTime >= SLOW_LCP_THRESHOLD_MS && last.startTime < 60_000) {
+          stopLcp();
           reportClientIncident({
             kind: 'slow_page',
             message: `LCP بطيء جداً: ${(last.startTime / 1000).toFixed(1)} ثانية`,
@@ -191,7 +216,8 @@ export function initClientWatchdog(): () => void {
     window.removeEventListener('error', onError);
     window.removeEventListener('unhandledrejection', onRejection);
     window.removeEventListener('load', onLoad);
-    try { lcpObserver?.disconnect(); } catch {}
+    window.clearTimeout(lcpCutoffTimer);
+    stopLcp();
     initialized = false;
   };
 }

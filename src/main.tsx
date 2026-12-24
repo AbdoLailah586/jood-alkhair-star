@@ -17,6 +17,20 @@ import './themes.css';
 initPwa(false);
 initClientWatchdog();
 
+// Auto-recover seamlessly if a user tab hits a stale Vite chunk hash after a new deploy
+if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', (event) => {
+    try {
+      const last = Number(window.sessionStorage?.getItem('jood_chunk_reload_at') || 0);
+      if (!last || Date.now() - last > 20_000) {
+        event.preventDefault();
+        window.sessionStorage?.setItem('jood_chunk_reload_at', String(Date.now()));
+        window.location.reload();
+      }
+    } catch {}
+  });
+}
+
 if (typeof window !== 'undefined') {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(regs => {

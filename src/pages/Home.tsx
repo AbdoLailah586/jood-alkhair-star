@@ -156,6 +156,8 @@ export const Home: React.FC = () => {
             <img
               src={currentSlide.image}
               alt={ar ? currentSlide.title_ar : currentSlide.title_en}
+              loading="eager"
+              fetchPriority="high"
               className="w-full h-full object-cover"
             />
             <span className="absolute top-2 start-2 px-2.5 py-0.5 rounded-full bg-[#0E3B2B]/90 text-[#E8CF8E] text-[10px] font-bold backdrop-blur-sm">
@@ -219,6 +221,8 @@ export const Home: React.FC = () => {
           <img
             src={currentSlide.image}
             alt={ar ? currentSlide.title_ar : currentSlide.title_en}
+            loading="eager"
+            fetchPriority="high"
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
           />
           {/* Deep Emerald Gradient Overlay */}
