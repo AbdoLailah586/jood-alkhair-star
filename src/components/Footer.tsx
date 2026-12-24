@@ -16,10 +16,10 @@ export const Footer: React.FC = () => {
   );
 
   return (
-    <footer className="bg-[#09261C] text-[#F7F5EE] border-t-4 border-[#C29B48] mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="bg-[#09261C] text-[#F7F5EE] border-t-4 border-[#C29B48] mt-10 sm:mt-16 pb-16 lg:pb-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-14 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10">
         {/* Brand Column */}
-        <div className="space-y-4">
+        <div className="col-span-2 lg:col-span-1 space-y-3 sm:space-y-4">
           <JoodLogo variant="full" className="max-w-[240px]" />
           <p className="text-sm text-[#CBD9D1] leading-relaxed">
             {ar
@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Contact Info */}
-        <div className="space-y-3">
+        <div className="col-span-2 lg:col-span-1 space-y-2.5 sm:space-y-3">
           <h3 className="text-base font-black text-[#E1C784] mb-4">
             {ar ? 'تواصل مع المبيعات' : 'Sales Contact'}
           </h3>

@@ -147,10 +147,10 @@ export const Home: React.FC = () => {
   );
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-8">
+    <div className="space-y-9 sm:space-y-20 pb-6 sm:pb-8">
       {/* 1. LUXURY HERO SLIDER */}
       <section className="relative overflow-hidden bg-[#09261C] text-[#F7F5EE]">
-        <div className="relative min-h-[540px] sm:min-h-[620px] lg:min-h-[660px] flex items-center">
+        <div className="relative min-h-[340px] sm:min-h-[540px] lg:min-h-[640px] flex items-center">
           {/* Background Image */}
           <img
             src={currentSlide.image}
@@ -169,57 +169,57 @@ export const Home: React.FC = () => {
           {/* Subtle Gold Bottom Accent */}
           <div className="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#C29B48] to-transparent opacity-80" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 w-full grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
-            <div className="space-y-6 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C29B48]/20 border border-[#C29B48]/60 text-[#E8CF8E] text-xs sm:text-sm font-bold backdrop-blur-sm">
-                <Sparkles className="w-4 h-4 shrink-0" />
+          <div className="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 pt-7 pb-14 sm:py-16 w-full grid lg:grid-cols-[1.2fr_0.8fr] gap-6 sm:gap-10 items-center">
+            <div className="space-y-3 sm:space-y-6 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#C29B48]/20 border border-[#C29B48]/60 text-[#E8CF8E] text-[10.5px] sm:text-sm font-bold backdrop-blur-sm">
+                <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
                 <span>{ar ? currentSlide.badge : (currentSlide.badge_en || currentSlide.badge)}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.18] tracking-tight text-[#FAF8F3]">
+              <h1 className="text-[22px] sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight text-[#FAF8F3]">
                 {ar ? currentSlide.title_ar : (currentSlide.title_en || currentSlide.title_ar)}
               </h1>
 
-              <p className="text-base sm:text-lg text-[#D9E5DE] leading-relaxed font-medium">
+              <p className="text-xs sm:text-lg text-[#D9E5DE] leading-relaxed font-medium line-clamp-3 sm:line-clamp-none">
                 {ar ? currentSlide.subtitle_ar : (currentSlide.subtitle_en || currentSlide.subtitle_ar)}
               </p>
 
               {currentSlide.price && (
-                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-[#C29B48]/40 backdrop-blur-sm">
-                  <span className="text-xs text-[#E1C784] font-bold">
+                <div className="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1 sm:py-2 rounded-xl sm:rounded-2xl bg-white/10 border border-[#C29B48]/40 backdrop-blur-sm">
+                  <span className="text-[10.5px] sm:text-xs text-[#E1C784] font-bold">
                     {ar ? 'تبدأ من' : 'Starting from'}
                   </span>
-                  <span className="text-2xl font-black text-[#E8CF8E]">
+                  <span className="text-lg sm:text-2xl font-black text-[#E8CF8E]">
                     {currentSlide.price} {ar ? 'ر.س' : 'SAR'}
                   </span>
                   {currentSlide.oldPrice && (
-                    <span className="text-sm line-through text-white/50">
+                    <span className="text-xs sm:text-sm line-through text-white/50">
                       {currentSlide.oldPrice} {ar ? 'ر.س' : 'SAR'}
                     </span>
                   )}
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap gap-2 sm:gap-3 pt-1 sm:pt-2">
                 <button
                   type="button"
                   onClick={() => navigate('catalog', undefined, currentSlide.cat && currentSlide.cat !== 'all' ? { category: currentSlide.cat } : undefined)}
-                  className="jood-btn-gold inline-flex items-center gap-2 px-6 py-3.5 font-black text-sm sm:text-base shadow-lg"
+                  className="jood-btn-gold inline-flex items-center gap-1.5 px-4 sm:px-6 py-2.5 sm:py-3.5 font-black text-xs sm:text-base shadow-lg"
                 >
                   <span>{ar ? 'تصفح المواشي والأضاحي' : 'Browse Livestock'}</span>
-                  <ArrowIcon className="w-4 h-4" />
+                  <ArrowIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
                 <a
                   href="#mandi-quote"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[14px] border-2 border-[#E1C784]/70 bg-[#0E3B2B]/50 hover:bg-[#0E3B2B] text-[#FAF8F3] font-bold text-sm sm:text-base backdrop-blur-sm transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-6 py-2.5 sm:py-3.5 rounded-[12px] sm:rounded-[14px] border border-[#E1C784]/70 sm:border-2 bg-[#0E3B2B]/55 hover:bg-[#0E3B2B] text-[#FAF8F3] font-bold text-xs sm:text-base backdrop-blur-sm transition-colors"
                 >
-                  <UtensilsCrossed className="w-4 h-4 text-[#E1C784]" />
-                  <span>{ar ? 'طلب عرض سعر للمطاعم والجملة' : 'Mandi & Wholesale Quote'}</span>
+                  <UtensilsCrossed className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E1C784]" />
+                  <span>{ar ? 'عرض سعر للمطاعم والجملة' : 'Mandi & Wholesale'}</span>
                 </a>
               </div>
 
               {/* Trust Indicators */}
-              <div className="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-[#D6E3DC] font-semibold">
+              <div className="hidden sm:flex pt-4 flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-[#D6E3DC] font-semibold">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#E1C784]" />
                   {ar ? 'شهادات بيطرية وحجر صحي' : 'Vet & Quarantine Certified'}
@@ -308,8 +308,8 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 2. TRUST VALUE PILLARS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 sm:-mt-16 relative z-20">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 -mt-6 sm:-mt-14 relative z-20">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5">
           {[
             {
               icon: ShieldCheck,
@@ -334,14 +334,14 @@ export const Home: React.FC = () => {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row items-start sm:items-center gap-3"
+              className="bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 shadow-sm sm:shadow-md flex items-center gap-2 sm:gap-3"
             >
-              <div className="w-11 h-11 rounded-xl bg-[#0E3B2B] dark:bg-[#C29B48] text-[#E1C784] dark:text-[#09261C] flex items-center justify-center shrink-0">
-                <item.icon className="w-5 h-5" />
+              <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-[#0E3B2B] dark:bg-[#C29B48] text-[#E1C784] dark:text-[#09261C] flex items-center justify-center shrink-0">
+                <item.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div>
-                <h3 className="text-sm sm:text-[15px] font-black text-[#0E3B2B] dark:text-[#F7F5EE]">{item.title}</h3>
-                <p className="text-xs text-[#52635B] dark:text-[#9BB0A5] mt-0.5 leading-snug">{item.desc}</p>
+              <div className="min-w-0">
+                <h3 className="text-[11px] sm:text-[15px] font-black text-[#0E3B2B] dark:text-[#F7F5EE] leading-tight truncate">{item.title}</h3>
+                <p className="text-[9.5px] sm:text-xs text-[#52635B] dark:text-[#9BB0A5] mt-0.5 leading-snug line-clamp-2">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -349,27 +349,27 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 3. CATEGORIES GRID */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-7">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-7">
+        <div className="flex items-end justify-between gap-2">
           <div>
-            <span className="text-xs font-black text-[#9B7830] dark:text-[#E1C784] tracking-wider uppercase">
+            <span className="text-[10px] sm:text-xs font-black text-[#9B7830] dark:text-[#E1C784] tracking-wider uppercase">
               {ar ? 'أقسام جود الخير ستار' : 'OUR CATEGORIES'}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE] mt-1">
-              {ar ? 'اختر نوع المواشي أو باقة التوريد' : 'Explore Livestock & Supply Packages'}
+            <h2 className="text-lg sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE] mt-0.5 sm:mt-1">
+              {ar ? 'اختر نوع المواشي أو التوريد' : 'Explore Livestock & Supply'}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => navigate('catalog')}
-            className="inline-flex items-center gap-1.5 text-sm font-black text-[#0E3B2B] dark:text-[#E1C784] hover:underline"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-black text-[#0E3B2B] dark:text-[#E1C784] hover:underline whitespace-nowrap shrink-0"
           >
-            {ar ? 'عرض الكتالوج الكامل' : 'View Full Catalog'}
-            <ArrowIcon className="w-4 h-4" />
+            {ar ? 'الكل' : 'View All'}
+            <ArrowIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-4">
           {categories.map(cat => {
             const count = countProductsInCategory(products, cat.key);
             return (
@@ -377,7 +377,7 @@ export const Home: React.FC = () => {
                 key={cat.key}
                 type="button"
                 onClick={() => navigate('catalog', undefined, { category: cat.key })}
-                className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#E2DAC6] dark:border-[#1F3C30] shadow-sm hover:shadow-xl transition-all text-start"
+                className="group relative aspect-square sm:aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden border border-[#E2DAC6] dark:border-[#1F3C30] shadow-sm hover:shadow-xl transition-all text-start"
               >
                 <img
                   src={cat.image || '/images/cat-sheep.webp'}
@@ -385,12 +385,12 @@ export const Home: React.FC = () => {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09261C]/95 via-[#09261C]/35 to-transparent" />
-                <div className="absolute bottom-0 inset-x-0 p-3.5 text-[#F7F5EE]">
-                  <p className="text-sm sm:text-[15px] font-black leading-snug">
+                <div className="absolute bottom-0 inset-x-0 p-2 sm:p-3.5 text-[#F7F5EE]">
+                  <p className="text-[11px] sm:text-[15px] font-black leading-tight line-clamp-2">
                     {ar ? cat.name_ar : cat.name_en}
                   </p>
-                  <p className="text-[11px] font-semibold text-[#E1C784] mt-0.5">
-                    {ar ? `${count} عرض متاح` : `${count} listings`}
+                  <p className="text-[9px] sm:text-[11px] font-semibold text-[#E1C784] mt-0.5">
+                    {ar ? `${count} متاح` : `${count}`}
                   </p>
                 </div>
               </button>
@@ -400,32 +400,32 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 4. FEATURED LIVESTOCK SHOWCASE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-7">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-7">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span className="text-xs font-black text-[#9B7830] dark:text-[#E1C784]">
+            <span className="text-[10px] sm:text-xs font-black text-[#9B7830] dark:text-[#E1C784]">
               {ar ? 'العروض المتاحة الآن' : 'AVAILABLE NOW'}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE] mt-1">
-              {ar ? 'أبرز المواشي والأضاحي وباقات التوريد' : 'Featured Livestock, Udhiyah & Packs'}
+            <h2 className="text-lg sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE] mt-0.5 sm:mt-1">
+              {ar ? 'أبرز المواشي والأضاحي والباقات' : 'Featured Livestock & Packs'}
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar">
             {[
               ['all', 'الكل', 'All'],
-              ['cattle', 'أبقار وعجول', 'Cattle'],
-              ['sheep', 'أغنام وخرفان', 'Sheep'],
-              ['goats', 'ماعز وتيوس', 'Goats'],
+              ['cattle', 'أبقار', 'Cattle'],
+              ['sheep', 'أغنام', 'Sheep'],
+              ['goats', 'ماعز', 'Goats'],
               ['udhiyah', 'أضاحي', 'Udhiyah'],
-              ['mandi_restaurants', 'مطاعم مندي', 'Mandi'],
+              ['mandi_restaurants', 'مندي', 'Mandi'],
               ['wholesale_bulk', 'جملة', 'Bulk'],
             ].map(([key, labelAr, labelEn]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setActiveCat(key)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
+                className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors ${
                   activeCat === key
                     ? 'bg-[#0E3B2B] text-[#F7F5EE] dark:bg-[#C29B48] dark:text-[#09261C]'
                     : 'bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] text-[#42574F] dark:text-[#C9D5CE] hover:border-[#C29B48]'
@@ -440,7 +440,7 @@ export const Home: React.FC = () => {
         {isCatalogLoading && products.length === 0 ? (
           <ProductGridSkeleton />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
             {filteredProducts.map(prod => (
               <ProductCard key={prod.id} product={prod} />
             ))}
@@ -462,23 +462,23 @@ export const Home: React.FC = () => {
       {/* 5. AFRICA -> SAUDI ARABIA & GULF SUPPLY CHAIN */}
       <section className="bg-[#0E3B2B] text-[#F7F5EE] relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#C29B48] to-transparent" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C29B48]/20 border border-[#C29B48]/50 text-[#E8CF8E] text-xs font-bold">
-              <MapPin className="w-3.5 h-3.5" />
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-10 sm:py-20 space-y-6 sm:space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-2 sm:space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C29B48]/20 border border-[#C29B48]/50 text-[#E8CF8E] text-[10px] sm:text-xs font-bold">
+              <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               {ar ? 'من المراعي الأفريقية إلى بابك في الخليج' : 'From African Pastures to Your Door in the Gulf'}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black">
+            <h2 className="text-xl sm:text-4xl font-black">
               {ar ? 'رحلة الجودة في جود الخير ستار' : 'Our Quality & Supply Chain Journey'}
             </h2>
-            <p className="text-sm sm:text-base text-[#CBD9D1]">
+            <p className="text-xs sm:text-base text-[#CBD9D1]">
               {ar
                 ? 'نشرف بأنفسنا على كل مرحلة لضمان وصول مواشٍ صحية ومطابقة للمعايير البيطرية والشرعية في الموعد المحدد.'
                 : 'We directly supervise every milestone from pasture selection to final delivery across Saudi Arabia and GCC.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
             {[
               {
                 step: '01',
@@ -503,11 +503,11 @@ export const Home: React.FC = () => {
             ].map(item => (
               <div
                 key={item.step}
-                className="relative p-6 rounded-3xl bg-[#144735] border border-[#C29B48]/30 hover:border-[#C29B48] transition-colors space-y-3"
+                className="relative p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#144735] border border-[#C29B48]/30 hover:border-[#C29B48] transition-colors space-y-1.5 sm:space-y-3"
               >
-                <span className="text-4xl font-black text-[#C29B48]/70 font-outfit">{item.step}</span>
-                <h3 className="text-lg font-black text-[#FAF8F3]">{item.title}</h3>
-                <p className="text-sm text-[#CBD9D1] leading-relaxed">{item.desc}</p>
+                <span className="text-2xl sm:text-4xl font-black text-[#C29B48]/75 font-outfit">{item.step}</span>
+                <h3 className="text-xs sm:text-lg font-black text-[#FAF8F3]">{item.title}</h3>
+                <p className="text-[10.5px] sm:text-sm text-[#CBD9D1] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -516,20 +516,20 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 6. UDHIYAH & AQEEQAH SPOTLIGHT */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-[32px] overflow-hidden bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] shadow-lg grid lg:grid-cols-2">
-          <div className="relative min-h-[300px] lg:min-h-[420px]">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6">
+        <div className="rounded-2xl sm:rounded-[32px] overflow-hidden bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] shadow-lg grid lg:grid-cols-2">
+          <div className="relative min-h-[190px] sm:min-h-[300px] lg:min-h-[420px]">
             <img
               src="/images/hero-udhiyah-rams.webp"
               alt={ar ? 'أضاحي عيد الأضحى' : 'Eid Udhiyah Rams'}
               className="w-full h-full object-cover"
             />
-            <div className="absolute top-5 start-5 px-4 py-1.5 rounded-full bg-[#C29B48] text-[#09261C] text-xs font-black shadow">
+            <div className="absolute top-3 sm:top-5 start-3 sm:start-5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#C29B48] text-[#09261C] text-[10px] sm:text-xs font-black shadow">
               {ar ? 'موسم الأضاحي والعقائق' : 'Udhiyah & Aqeeqah Season'}
             </div>
           </div>
-          <div className="p-7 sm:p-11 flex flex-col justify-center space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE] leading-tight">
+          <div className="p-4 sm:p-11 flex flex-col justify-center space-y-3 sm:space-y-5">
+            <h2 className="text-lg sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE] leading-tight">
               {ar ? 'احجز أضحيتك مبكراً براحة بال وتوثيق كامل' : 'Reserve Your Eid Udhiyah with Peace of Mind'}
             </h2>
             <p className="text-sm sm:text-base text-[#42574F] dark:text-[#C9D5CE] leading-relaxed">
@@ -573,10 +573,10 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 7. MANDI RESTAURANTS & WHOLESALE QUOTE SECTION (LIVE DB) */}
-      <section id="mandi-quote" className="max-w-7xl mx-auto px-4 sm:px-6 scroll-mt-28">
-        <div className="rounded-[32px] overflow-hidden bg-[#0E3B2B] text-[#F7F5EE] border-2 border-[#C29B48]/50 shadow-xl grid lg:grid-cols-[0.95fr_1.05fr]">
+      <section id="mandi-quote" className="max-w-7xl mx-auto px-3 sm:px-6 scroll-mt-24">
+        <div className="rounded-2xl sm:rounded-[32px] overflow-hidden bg-[#0E3B2B] text-[#F7F5EE] border-2 border-[#C29B48]/50 shadow-xl grid lg:grid-cols-[0.95fr_1.05fr]">
           {/* Left Editorial Image */}
-          <div className="relative min-h-[280px] flex flex-col justify-end p-7 sm:p-10">
+          <div className="relative min-h-[190px] sm:min-h-[280px] flex flex-col justify-end p-4 sm:p-10">
             <img
               src="/images/cat-mandi-supply.webp"
               alt={ar ? 'توريد مطاعم المندي' : 'Mandi Restaurant Supply'}
@@ -605,7 +605,7 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Right Live Quote Form */}
-          <div className="p-7 sm:p-10 bg-[#114231]">
+          <div className="p-4 sm:p-10 bg-[#114231]">
             <h3 className="text-xl font-black text-[#E8CF8E] mb-1">
               {ar ? 'اطلب عرض سعر فوري' : 'Request an Instant Quote'}
             </h3>
@@ -737,18 +737,18 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 8. FAQ SECTION */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-        <div className="text-center space-y-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#9B7830] dark:text-[#E1C784]">
-            <HelpCircle className="w-4 h-4" />
+      <section className="max-w-5xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-6">
+        <div className="text-center space-y-1.5 sm:space-y-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-black text-[#9B7830] dark:text-[#E1C784]">
+            <HelpCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             {ar ? 'أسئلة شائعة' : 'FAQ'}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE]">
+          <h2 className="text-lg sm:text-3xl font-black text-[#0E3B2B] dark:text-[#F7F5EE]">
             {ar ? 'كل ما تحتاج معرفته قبل الحجز أو التعاقد' : 'Frequently Asked Questions'}
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-4">
           {[
             {
               q: ar ? 'من أي دول يتم استيراد المواشي؟' : 'Where are the livestock sourced from?',
@@ -777,10 +777,10 @@ export const Home: React.FC = () => {
           ].map((faq, i) => (
             <div
               key={i}
-              className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] space-y-2 shadow-sm"
+              className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] space-y-1 sm:space-y-2 shadow-sm"
             >
-              <h3 className="text-sm sm:text-base font-black text-[#0E3B2B] dark:text-[#E1C784]">{faq.q}</h3>
-              <p className="text-xs sm:text-sm text-[#42574F] dark:text-[#C9D5CE] leading-relaxed">{faq.a}</p>
+              <h3 className="text-xs sm:text-base font-black text-[#0E3B2B] dark:text-[#E1C784]">{faq.q}</h3>
+              <p className="text-[11px] sm:text-sm text-[#42574F] dark:text-[#C9D5CE] leading-relaxed">{faq.a}</p>
             </div>
           ))}
         </div>

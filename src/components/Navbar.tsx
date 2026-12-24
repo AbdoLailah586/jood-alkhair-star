@@ -75,8 +75,8 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 w-full shadow-sm">
       {/* Top Emerald Announcement Bar */}
-      <div className="bg-[#0E3B2B] text-[#F7F5EE] text-[11px] sm:text-xs font-semibold border-b border-[#C29B48]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-8 sm:h-9 flex items-center justify-between gap-3">
+      <div className="bg-[#0E3B2B] text-[#F7F5EE] text-[10px] sm:text-xs font-semibold border-b border-[#C29B48]/30">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-7 sm:h-9 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 sm:gap-5 truncate">
             <span className="inline-flex items-center gap-1.5 text-[#E1C784] truncate">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -112,7 +112,7 @@ export const Navbar: React.FC = () => {
 
       {/* Main Header */}
       <div className="bg-[#FAF8F3]/95 dark:bg-[#0B1A15]/95 backdrop-blur-md border-b border-[#E2DAC6] dark:border-[#1F3C30]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-[70px] flex items-center justify-between gap-2 lg:gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-[56px] sm:h-[70px] flex items-center justify-between gap-2 lg:gap-3">
           {/* Logo */}
           <button
             type="button"
@@ -202,7 +202,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0E3B2B] dark:bg-[#C29B48] text-[#F7F5EE] dark:text-[#09261C] font-bold text-xs sm:text-sm hover:opacity-95 transition-opacity shadow-sm whitespace-nowrap shrink-0"
+              className="relative inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#0E3B2B] dark:bg-[#C29B48] text-[#F7F5EE] dark:text-[#09261C] font-bold text-xs sm:text-sm hover:opacity-95 transition-opacity shadow-sm whitespace-nowrap shrink-0"
               aria-label={ar ? 'فتح سلة الحجز' : 'Open Cart'}
             >
               <ShoppingBag className="w-4 h-4" />

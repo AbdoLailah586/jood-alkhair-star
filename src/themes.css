@@ -209,3 +209,11 @@ html.dark[data-theme="oasis_pearl"] {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--joe-scroll-hover, #0e3b2b);
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
