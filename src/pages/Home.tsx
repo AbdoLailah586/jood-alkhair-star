@@ -148,9 +148,73 @@ export const Home: React.FC = () => {
 
   return (
     <div className="space-y-9 sm:space-y-20 pb-6 sm:pb-8">
-      {/* 1. LUXURY HERO SLIDER */}
-      <section className="relative overflow-hidden bg-[#09261C] text-[#F7F5EE]">
-        <div className="relative min-h-[340px] sm:min-h-[540px] lg:min-h-[640px] flex items-center">
+      {/* 1. LUXURY HERO SLIDER — Clean Compact Card on Mobile (no text crowding image!), Full-Bleed on Desktop */}
+      <section className="lg:relative lg:overflow-hidden lg:bg-[#09261C] lg:text-[#F7F5EE] px-3 pt-3 lg:p-0">
+        {/* Mobile Clean Card Hero (inspired by clean uncluttered editorial card!) */}
+        <div className="lg:hidden bg-white dark:bg-[#11241D] rounded-2xl border border-[#E2DAC6] dark:border-[#1F3C30] overflow-hidden shadow-sm">
+          <div className="relative aspect-[16/9] bg-[#EFEADD] dark:bg-[#163026]">
+            <img
+              src={currentSlide.image}
+              alt={ar ? currentSlide.title_ar : currentSlide.title_en}
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute top-2 start-2 px-2.5 py-0.5 rounded-full bg-[#0E3B2B]/90 text-[#E8CF8E] text-[10px] font-bold backdrop-blur-sm">
+              {ar ? currentSlide.badge : (currentSlide.badge_en || currentSlide.badge)}
+            </span>
+          </div>
+          <div className="p-3.5 space-y-2.5">
+            <h1 className="text-base font-black leading-snug text-[#0E3B2B] dark:text-[#FAF8F3] line-clamp-2">
+              {ar ? currentSlide.title_ar : (currentSlide.title_en || currentSlide.title_ar)}
+            </h1>
+            <p className="text-[11.5px] text-[#52635B] dark:text-[#C9D5CE] leading-snug line-clamp-2">
+              {ar ? currentSlide.subtitle_ar : (currentSlide.subtitle_en || currentSlide.subtitle_ar)}
+            </p>
+            <div className="flex items-center justify-between gap-2 pt-0.5">
+              {currentSlide.price ? (
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-base font-black text-[#0E3B2B] dark:text-[#E8CF8E]">
+                    {currentSlide.price} {ar ? 'ر.س' : 'SAR'}
+                  </span>
+                  {currentSlide.oldPrice && (
+                    <span className="text-[11px] line-through text-slate-400">
+                      {currentSlide.oldPrice}
+                    </span>
+                  )}
+                </div>
+              ) : (
+                <span className="text-[10.5px] font-bold text-[#9B7830] dark:text-[#E1C784]">
+                  {ar ? 'فحص بيطري معتمد 100%' : '100% Vet Certified'}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => navigate('catalog', undefined, currentSlide.cat && currentSlide.cat !== 'all' ? { category: currentSlide.cat } : undefined)}
+                className="jood-btn-primary inline-flex items-center gap-1 px-4 py-2 font-black text-xs shrink-0"
+              >
+                <span>{ar ? 'تصفح العرض' : 'Shop Now'}</span>
+                <ArrowIcon className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            {slides.length > 1 && (
+              <div className="flex items-center justify-center gap-1.5 pt-1">
+                {slides.map((s, i) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    aria-label={`${i + 1}`}
+                    onClick={() => setSlideIdx(i)}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === slideIdx ? 'w-6 bg-[#0E3B2B] dark:bg-[#C29B48]' : 'w-1.5 bg-[#D4CBB4] dark:bg-white/25'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Desktop Full-Bleed Dramatic Hero */}
+        <div className="hidden lg:flex relative min-h-[620px] items-center">
           {/* Background Image */}
           <img
             src={currentSlide.image}
@@ -308,7 +372,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 2. TRUST VALUE PILLARS */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6 -mt-6 sm:-mt-14 relative z-20">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:-mt-14 relative z-20">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5">
           {[
             {
@@ -340,7 +404,7 @@ export const Home: React.FC = () => {
                 <item.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[11px] sm:text-[15px] font-black text-[#0E3B2B] dark:text-[#F7F5EE] leading-tight truncate">{item.title}</h3>
+                <h3 className="text-[11px] sm:text-[15px] font-black text-[#0E3B2B] dark:text-[#F7F5EE] leading-tight">{item.title}</h3>
                 <p className="text-[9.5px] sm:text-xs text-[#52635B] dark:text-[#9BB0A5] mt-0.5 leading-snug line-clamp-2">{item.desc}</p>
               </div>
             </div>
