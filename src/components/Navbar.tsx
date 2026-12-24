@@ -37,11 +37,13 @@ export const Navbar: React.FC = () => {
   const { canAccessAdmin } = useAuth();
   const ar = language === 'ar';
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     navigate('catalog', undefined, { search: searchQuery });
     setMobileOpen(false);
+    setSearchOpen(false);
   };
 
   const navLinks = [
@@ -144,27 +146,20 @@ export const Navbar: React.FC = () => {
 
           {/* Actions */}
           <div className="flex items-center gap-1.5 shrink-0">
-            {/* Search input only on wide screens where space is generous */}
-            <form onSubmit={handleSearch} className="hidden 2xl:flex items-center relative">
-              <Search className="w-4 h-4 text-[#667971] absolute start-3 pointer-events-none" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder={ar ? 'ابحث عن خروف، عجل...' : 'Search livestock...'}
-                className="w-44 ps-9 pe-3 py-2 rounded-xl bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] text-xs focus:outline-none focus:ring-2 focus:ring-[#C29B48]/60"
-              />
-            </form>
-
-            {/* Compact Search button on tablet/laptop */}
+            {/* Clean compact search button (zero overlap at any viewport width!) */}
             <button
               type="button"
-              onClick={() => navigate('catalog')}
+              onClick={() => setSearchOpen(o => !o)}
               title={ar ? 'بحث في المواشي' : 'Search Livestock'}
               aria-label={ar ? 'بحث في المواشي' : 'Search Livestock'}
-              className="2xl:hidden hidden sm:inline-flex p-2 rounded-xl border border-[#E2DAC6] dark:border-[#1F3C30] bg-white dark:bg-[#11241D] text-[#0E3B2B] dark:text-[#E1C784] hover:bg-[#EFEADD] dark:hover:bg-[#163026] transition-colors"
+              aria-expanded={searchOpen}
+              className={`hidden sm:inline-flex p-2 rounded-xl border transition-colors ${
+                searchOpen
+                  ? 'border-[#0E3B2B] bg-[#0E3B2B] text-[#F7F5EE]'
+                  : 'border-[#E2DAC6] dark:border-[#1F3C30] bg-white dark:bg-[#11241D] text-[#0E3B2B] dark:text-[#E1C784] hover:bg-[#EFEADD] dark:hover:bg-[#163026]'
+              }`}
             >
-              <Search className="w-4 h-4" />
+              {searchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
             </button>
 
             <button
@@ -229,6 +224,31 @@ export const Navbar: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {/* Expandable Desktop Search Bar */}
+        {searchOpen && (
+          <div className="hidden sm:block border-t border-[#E2DAC6] dark:border-[#1F3C30] bg-[#FAF8F3] dark:bg-[#0B1A15] px-4 sm:px-6 py-3 shadow-sm">
+            <form onSubmit={handleSearch} className="max-w-2xl mx-auto flex items-center gap-2">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-[#667971] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  autoFocus
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder={ar ? 'ابحث عن خروف سواكني، بربري، عجل، تيس، أضحية، أو باقة مطاعم مندي...' : 'Search Sawakni sheep, cattle, goats, Udhiyah, or Mandi packs...'}
+                  className="w-full ps-10 pe-4 py-2.5 rounded-xl bg-white dark:bg-[#11241D] border border-[#C29B48]/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#C29B48]/60"
+                />
+              </div>
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-xl bg-[#0E3B2B] text-[#F7F5EE] font-bold text-sm hover:bg-[#175941] transition-colors whitespace-nowrap"
+              >
+                {ar ? 'بحث' : 'Search'}
+              </button>
+            </form>
+          </div>
+        )}
 
         {/* Mobile Drawer */}
         {mobileOpen && (
