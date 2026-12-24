@@ -1,0 +1,90 @@
+import { database } from '../lib/session.js';
+import { neonDb } from '../server/store.js';
+import { processPaymentGatewayCallback } from '../server/paymentGateway.js';
+import { checkRateLimit, extractClientIp } from '../server/rateLimit.js';
+
+export default async function handler(req: any, res: any, deps?: any) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    return res.status(405).json({ success: false, error: 'Method Not Allowed' });
+  }
+
+  const sql = deps?.sql || database();
+  const store = deps?.store || neonDb;
+
+  if (!deps) {
+    const ip = extractClientIp(req);
+    if (ip && ip !== 'unknown') {
+      const rl = await checkRateLimit(sql, {
+        key: `pay-cb:${ip}`,
+        maxHits: 60,
+        windowSeconds: 60,
+        blockSeconds: 120
+      }).catch(() => ({ allowed: true, retryAfterSeconds: 0 }));
+      if (!rl.allowed) {
+        res.setHeader('Retry-After', String(rl.retryAfterSeconds || 60));
+        return res.status(429).json({ received: false, error: 'Too Many Requests' });
+      }
+    }
+  }
+
+  if (req.method === 'POST') {
+    const rawStr = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
+    if (rawStr.length > 131_072) {
+      return res.status(413).json({ received: false, error: 'Payload Too Large' });
+    }
+  }
+
+  const reqUrl = new URL(req.url || '/api/payment-callback', 'http://localhost');
+  const query: Record<string, any> = { ...Object.fromEntries(reqUrl.searchParams.entries()), ...(req.query || {}) };
+  const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch { return {}; } })() : (req.body || {});
+  const provider = String(query.provider || body?.provider || '').trim().toLowerCase();
+
+  let settings: any = {};
+  try {
+    settings = (await store.getStoreSettings()) || {};
+  } catch {
+    settings = {};
+  }
+
+  const configuredProvider = String(settings?.payment_gateway_provider || '').trim().toLowerCase();
+  const effectiveProvider = configuredProvider && configuredProvider !== 'none' ? (provider || configuredProvider) : provider;
+
+  const result = await processPaymentGatewayCallback({
+    sql,
+    provider: effectiveProvider,
+    method: req.method,
+    query,
+    body,
+    headers: req.headers || {},
+    settings,
+    dispatchWhatsApp: deps?.dispatchWhatsApp
+  });
+
+  if (result.ignored && req.method === 'POST') {
+    return res.status(200).json({ received: true, ignored: true });
+  }
+
+  if (req.method === 'POST') {
+    return res.status(result.verified ? 200 : 400).json({
+      received: true,
+      verified: result.verified,
+      paid: result.paid,
+      already_paid: Boolean(result.alreadyPaid),
+      order_number: result.orderNumber
+    });
+  }
+
+  const state = !result.verified
+    ? 'unverified'
+    : result.paid
+      ? 'paid'
+      : result.pending
+        ? 'pending'
+        : 'failed';
+  const sp = new URLSearchParams();
+  if (result.orderNumber) sp.set('order', result.orderNumber);
+  sp.set('payment', state);
+  res.setHeader('Location', `/order-success?${sp.toString()}`);
+  return res.status(302).end();
+}

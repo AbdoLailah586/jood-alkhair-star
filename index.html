@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-scraping-policy="prohibited" data-tdm-reservation="1" data-ai-opt-out="true">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="جود الخير ستار" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="application-name" content="جود الخير ستار | Jood Al-Khair Star" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0E3B2B" />
+    <meta name="robots" content="index, follow, noai, noimageai" />
+    <meta name="description" content="شركة جود الخير ستار لتجارة المواشي والأضاحي والعقائق من أفريقيا إلى السعودية والخليج — أبقار، أغنام، ماعز، وتوريد مطاعم المندي وشحنات الجملة بشهادات بيطرية معتمدة." />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="جود الخير ستار | Jood Al-Khair Star" />
+    <meta property="og:title" content="جود الخير ستار | تجارة المواشي • أفريقيا - السعودية والخليج" />
+    <meta property="og:description" content="أجود الأبقار والأغنام والماعز من مراعي أفريقيا إلى السعودية والخليج — أضاحي شرعية، عقائق، توريد مطاعم المندي وعقود الجملة." />
+    <meta property="og:image" content="/logo-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ar_SA" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="جود الخير ستار | Jood Al-Khair Star" />
+    <meta name="twitter:description" content="تجارة المواشي والأضاحي وتوريد مطاعم المندي — أفريقيا - السعودية والخليج." />
+    <meta name="twitter:image" content="/logo-og.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "جود الخير ستار | Jood Al-Khair Star",
+      "description": "شركة تجارة المواشي والأضاحي وتوريد مطاعم المندي من أفريقيا إلى المملكة العربية السعودية ودول الخليج",
+      "logo": "/logo-full.jpg",
+      "image": "/logo-og.jpg",
+      "areaServed": ["SA", "AE", "KW", "QA", "BH", "OM"]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+
+    <title>جود الخير ستار | تجارة المواشي • أفريقيا - السعودية والخليج</title>
+    <script>
+      (function () {
+        try {
+          var valid = { emerald_gold: 1, savanna_sand: 1, royal_desert_noir: 1, oasis_pearl: 1 };
+          var params = new URLSearchParams(window.location.search);
+          var preview = params.get('theme');
+          var rawSettings = localStorage.getItem('joe_store_settings');
+          var parsed = rawSettings ? JSON.parse(rawSettings) : null;
+          var theme = preview && valid[preview]
+            ? preview
+            : (parsed && typeof parsed.active_theme === 'string' && valid[parsed.active_theme] ? parsed.active_theme : 'emerald_gold');
+          var mode = localStorage.getItem('joe_theme_mode') === 'dark' ? 'dark' : 'light';
+          var isAdmin = window.location.pathname.indexOf('/admin') === 0 || window.location.search.indexOf('tab=admin') !== -1;
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute('data-storefront-active', isAdmin ? 'false' : 'true');
+          document.documentElement.classList.toggle('dark', mode === 'dark');
+          document.documentElement.style.colorScheme = mode;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F7F5EE] text-[#162B24] antialiased selection:bg-[#C29B48] selection:text-[#09261C]">
+    <div id="root">
+      <main id="store-loading" dir="rtl" aria-label="جاري تحميل موقع جود الخير ستار" style="min-height:100vh;padding:32px 24px;max-width:1280px;margin:0 auto;font-family:'Cairo',Arial,sans-serif;background:#F7F5EE;color:#0E3B2B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+        <img src="/logo-emblem.webp" alt="جود الخير ستار" width="88" height="88" style="border-radius:9999px;border:3px solid #C29B48" />
+        <h1 style="font-size:22px;font-weight:900;margin:0">جود الخير ستار</h1>
+        <p id="store-loading-message" style="font-size:14px;color:#52635B;margin:0">تجارة المواشي • أفريقيا - السعودية والخليج</p>
+        <button id="store-retry" type="button" hidden style="padding:10px 22px;border:0;border-radius:12px;background:#0E3B2B;color:#F7F5EE;font-weight:bold;cursor:pointer">إعادة المحاولة</button>
+      </main>
+    </div>
+    <script>
+      (function () {
+        function showRetry() {
+          var message = document.getElementById('store-loading-message');
+          var retry = document.getElementById('store-retry');
+          if (message && retry) {
+            message.textContent = 'تعذّر تحميل الصفحة. تحقق من الاتصال وأعد المحاولة.';
+            retry.hidden = false;
+          }
+        }
+        document.getElementById('store-retry').addEventListener('click', function () {
+          window.location.reload();
+        });
+        window.addEventListener('error', showRetry, true);
+        window.addEventListener('unhandledrejection', showRetry);
+        window.setTimeout(showRetry, 15000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

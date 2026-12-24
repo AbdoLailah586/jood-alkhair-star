@@ -1,0 +1,25 @@
+{
+  "name": "جود الخير ستار | Jood Al-Khair Star",
+  "short_name": "جود الخير ستار",
+  "description": "تجارة المواشي والأضاحي وتوريد مطاعم المندي — أفريقيا - السعودية والخليج",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f7f5ee",
+  "theme_color": "#0e3b2b",
+  "icons": [
+    {
+      "src": "/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

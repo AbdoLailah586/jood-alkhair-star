@@ -1,0 +1,211 @@
+/* ==========================================================================
+   جود الخير ستار (JOOD AL-KHAIR STAR) — 4 OFFICIAL BRAND THEMES
+   1. emerald_gold       (Royal Emerald × Antique Gold × Warm Ivory) [DEFAULT]
+   2. savanna_sand       (Savanna Sand × Bronze × Deep Olive)
+   3. royal_desert_noir  (Obsidian Charcoal × 24K Gold × Pearl)
+   4. oasis_pearl        (Pure Pearl × Oasis Green × Gold)
+   ========================================================================== */
+
+:root,
+html[data-theme="emerald_gold"] {
+  --joe-paper: #f7f5ee;
+  --joe-surface: #ffffff;
+  --joe-surface-alt: #efeadd;
+  --joe-surface-soft: #f4f1e7;
+  --joe-ink: #162b24;
+  --joe-ink-muted: #42574f;
+  --joe-ink-subtle: #667971;
+  --joe-line: #e2dac6;
+  --joe-line-strong: #c9bd9f;
+
+  --joe-accent: #0e3b2b;
+  --joe-accent-strong: #09261c;
+  --joe-accent-text: #0e3b2b;
+  --joe-accent-gold: #c29b48;
+  --joe-accent-gold-soft: #f6ecd2;
+  --joe-accent-soft: #e6efe9;
+  --joe-accent-border: #c29b48;
+  --joe-accent-contrast: #f7f5ee;
+
+  --joe-focus-ring: #c29b48;
+  --joe-selection-bg: #c29b48;
+  --joe-selection-text: #09261c;
+  --joe-scroll-track: #efeadd;
+  --joe-scroll-thumb: #9e8f68;
+  --joe-scroll-hover: #0e3b2b;
+  --joe-btn-radius: 14px;
+}
+
+html.dark[data-theme="emerald_gold"] {
+  --joe-paper: #0b1a15;
+  --joe-surface: #11241d;
+  --joe-surface-alt: #163026;
+  --joe-surface-soft: #142a21;
+  --joe-ink: #f7f5ee;
+  --joe-ink-muted: #c9d5ce;
+  --joe-ink-subtle: #8fa599;
+  --joe-line: #1f3c30;
+  --joe-line-strong: #2d5444;
+  --joe-accent: #c29b48;
+  --joe-accent-strong: #d9b664;
+  --joe-accent-text: #e1c784;
+  --joe-accent-soft: rgba(194, 155, 72, 0.14);
+  --joe-accent-contrast: #09261c;
+}
+
+/* Theme 2: savanna_sand */
+html[data-theme="savanna_sand"] {
+  --joe-paper: #f4ede0;
+  --joe-surface: #fffdf8;
+  --joe-surface-alt: #eae0ce;
+  --joe-surface-soft: #f1e9d8;
+  --joe-ink: #2c2418;
+  --joe-ink-muted: #5a4c38;
+  --joe-ink-subtle: #7d6d55;
+  --joe-line: #dfd2b8;
+  --joe-line-strong: #c7b48f;
+  --joe-accent: #3a3324;
+  --joe-accent-strong: #262117;
+  --joe-accent-text: #7a5820;
+  --joe-accent-gold: #a67c37;
+  --joe-accent-soft: #efe5cf;
+  --joe-accent-border: #a67c37;
+  --joe-accent-contrast: #fffdf8;
+  --joe-focus-ring: #a67c37;
+  --joe-btn-radius: 14px;
+}
+
+html.dark[data-theme="savanna_sand"] {
+  --joe-paper: #17130d;
+  --joe-surface: #221c13;
+  --joe-surface-alt: #2e261a;
+  --joe-surface-soft: #272015;
+  --joe-ink: #f6efe2;
+  --joe-ink-muted: #d1c4aa;
+  --joe-ink-subtle: #9e8f73;
+  --joe-line: #3b3121;
+  --joe-line-strong: #52442e;
+  --joe-accent: #c59b50;
+  --joe-accent-text: #dfbe7e;
+  --joe-accent-contrast: #17130d;
+}
+
+/* Theme 3: royal_desert_noir */
+html[data-theme="royal_desert_noir"] {
+  --joe-paper: #f2f2ee;
+  --joe-surface: #ffffff;
+  --joe-surface-alt: #e7e6df;
+  --joe-surface-soft: #efefea;
+  --joe-ink: #151918;
+  --joe-ink-muted: #3e4543;
+  --joe-ink-subtle: #646e6b;
+  --joe-line: #d6d5cc;
+  --joe-line-strong: #b6b4a6;
+  --joe-accent: #151918;
+  --joe-accent-strong: #0a0c0c;
+  --joe-accent-text: #8c6d1f;
+  --joe-accent-gold: #d4af37;
+  --joe-accent-soft: #eeecdf;
+  --joe-accent-border: #d4af37;
+  --joe-accent-contrast: #f7f5ee;
+  --joe-focus-ring: #d4af37;
+  --joe-btn-radius: 12px;
+}
+
+html.dark[data-theme="royal_desert_noir"] {
+  --joe-paper: #0d100f;
+  --joe-surface: #151918;
+  --joe-surface-alt: #1f2523;
+  --joe-surface-soft: #1a1f1d;
+  --joe-ink: #f5f4f0;
+  --joe-ink-muted: #c9c8c0;
+  --joe-ink-subtle: #8d8c84;
+  --joe-line: #29302e;
+  --joe-line-strong: #3d4643;
+  --joe-accent: #d4af37;
+  --joe-accent-text: #ecd073;
+  --joe-accent-contrast: #0d100f;
+}
+
+/* Theme 4: oasis_pearl */
+html[data-theme="oasis_pearl"] {
+  --joe-paper: #ffffff;
+  --joe-surface: #ffffff;
+  --joe-surface-alt: #f4f7f5;
+  --joe-surface-soft: #f8faf9;
+  --joe-ink: #142820;
+  --joe-ink-muted: #465e54;
+  --joe-ink-subtle: #6b8077;
+  --joe-line: #dce5e0;
+  --joe-line-strong: #bccac3;
+  --joe-accent: #175941;
+  --joe-accent-strong: #0e3b2b;
+  --joe-accent-text: #175941;
+  --joe-accent-gold: #c29b48;
+  --joe-accent-soft: #ebf3ef;
+  --joe-accent-border: #175941;
+  --joe-accent-contrast: #ffffff;
+  --joe-focus-ring: #175941;
+  --joe-btn-radius: 14px;
+}
+
+html.dark[data-theme="oasis_pearl"] {
+  --joe-paper: #0c1813;
+  --joe-surface: #13251e;
+  --joe-surface-alt: #1a332a;
+  --joe-surface-soft: #162b23;
+  --joe-ink: #f2f7f4;
+  --joe-ink-muted: #bdd0c7;
+  --joe-ink-subtle: #829c90;
+  --joe-line: #234035;
+  --joe-line-strong: #305748;
+  --joe-accent: #3da87e;
+  --joe-accent-text: #6cd4ab;
+  --joe-accent-contrast: #091711;
+}
+
+/* Base storefront polish */
+.jood-storefront {
+  background-color: var(--joe-paper);
+  color: var(--joe-ink);
+}
+
+.jood-btn-primary {
+  background: linear-gradient(135deg, var(--joe-accent) 0%, var(--joe-accent-strong) 100%);
+  color: var(--joe-accent-contrast);
+  border-radius: var(--joe-btn-radius);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.jood-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(14, 59, 43, 0.45);
+}
+
+.jood-btn-gold {
+  background: linear-gradient(135deg, #d6b668 0%, #b68c36 100%);
+  color: #09261c;
+  border-radius: var(--joe-btn-radius);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.jood-btn-gold:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(194, 155, 72, 0.5);
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--joe-scroll-track, #f1efe7);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--joe-scroll-thumb, #9e8f68);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--joe-scroll-hover, #0e3b2b);
+}

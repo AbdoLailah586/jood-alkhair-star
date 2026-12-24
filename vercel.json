@@ -1,0 +1,78 @@
+{
+  "regions": ["fra1"],
+  "crons": [
+    {
+      "path": "/api/store?cron=jobs",
+      "schedule": "0 3 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|logos/|images/|pwa/|sw\\.js$|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|meta-feed\\.csv$|meta-feed\\.xml$|logo.*|favicon.*|apple-touch-icon.*).*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/og-product?kind=sitemap"
+    },
+    {
+      "source": "/api/sitemap",
+      "destination": "/api/og-product?kind=sitemap"
+    },
+    {
+      "source": "/meta-feed.csv",
+      "destination": "/api/og-product?kind=feed&format=csv"
+    },
+    {
+      "source": "/meta-feed.xml",
+      "destination": "/api/og-product?kind=feed&format=xml"
+    },
+    {
+      "source": "/api/meta-feed",
+      "destination": "/api/og-product?kind=feed"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=(self)" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com https://apis.google.com https://connect.facebook.net https://cdn.jsdelivr.net https://*.googletagmanager.com https://*.google-analytics.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; img-src 'self' data: blob: https: http:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://cdn.jsdelivr.net https://*.google-analytics.com https://*.googletagmanager.com https://analytics.google.com https://*.facebook.com https://connect.facebook.net https://nominatim.openstreetmap.org https://*.tile.openstreetmap.org https://checkout.kashier.io https://accept.paymob.com https://*.aws.neon.tech; frame-src 'self' https://accounts.google.com https://www.facebook.com https://*.facebook.com https://checkout.kashier.io https://accept.paymob.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'" },
+        { "key": "X-Robots-Tag", "value": "noai, noimageai" },
+        { "key": "TDM-Reservation", "value": "1" },
+        { "key": "X-Bot-Protection", "value": "active" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, max-age=0, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-cache, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
