@@ -47,11 +47,11 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { key: 'home', ar: 'الرئيسية', en: 'Home' },
     { key: 'catalog', ar: 'المواشي', en: 'Livestock' },
-    { key: 'udhiyah', ar: 'الأضاحي والعقائق', en: 'Udhiyah', isCat: true },
-    { key: 'mandi_restaurants', ar: 'مطاعم المندي', en: 'Mandi Supply', isCat: true },
-    { key: 'wholesale_bulk', ar: 'الجملة والتجار', en: 'Wholesale', isCat: true },
-    { key: 'track-order', ar: 'تتبع طلبك', en: 'Track Order' },
-    { key: 'contact', ar: 'تواصل معنا', en: 'Contact' },
+    { key: 'udhiyah', ar: 'الأضاحي', en: 'Udhiyah', isCat: true },
+    { key: 'mandi_restaurants', ar: 'مطاعم المندي', en: 'Mandi', isCat: true },
+    { key: 'wholesale_bulk', ar: 'الجملة', en: 'Wholesale', isCat: true },
+    { key: 'track-order', ar: 'تتبع طلبك', en: 'Track' },
+    { key: 'contact', ar: 'تواصل', en: 'Contact' },
   ];
 
   const handleNavClick = (item: typeof navLinks[number]) => {
@@ -110,19 +110,19 @@ export const Navbar: React.FC = () => {
 
       {/* Main Header */}
       <div className="bg-[#FAF8F3]/95 dark:bg-[#0B1A15]/95 backdrop-blur-md border-b border-[#E2DAC6] dark:border-[#1F3C30]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-[70px] flex items-center justify-between gap-2 lg:gap-3">
           {/* Logo */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="focus:outline-none hover:opacity-95 transition-opacity"
+            className="focus:outline-none hover:opacity-95 transition-opacity shrink-0"
             aria-label={ar ? 'العودة للرئيسية - جود الخير ستار' : 'Home - Jood Al-Khair Star'}
           >
-            <JoodLogo size="md" showSubtitle={true} />
+            <JoodLogo size="sm" showSubtitle={true} className="[&_span:nth-child(2)]:hidden sm:[&_span:nth-child(2)]:block" />
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
             {navLinks.map(item => {
               const isActive = !item.isCat && currentTab === item.key;
               return (
@@ -130,7 +130,7 @@ export const Navbar: React.FC = () => {
                   key={item.key}
                   type="button"
                   onClick={() => handleNavClick(item)}
-                  className={`px-3 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap ${
+                  className={`px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-[#0E3B2B] text-[#F7F5EE] dark:bg-[#C29B48] dark:text-[#09261C]'
                       : 'text-[#162B24] dark:text-[#E8EFEA] hover:bg-[#E6EFE9] dark:hover:bg-[#163026]'
@@ -142,27 +142,39 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Search & Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <form onSubmit={handleSearch} className="hidden lg:flex items-center relative">
+          {/* Actions */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {/* Search input only on wide screens where space is generous */}
+            <form onSubmit={handleSearch} className="hidden 2xl:flex items-center relative">
               <Search className="w-4 h-4 text-[#667971] absolute start-3 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder={ar ? 'ابحث عن خروف، عجل، مندي...' : 'Search sheep, cattle...'}
-                className="w-44 xl:w-48 focus:w-60 transition-all ps-9 pe-3 py-2 rounded-xl bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] text-sm focus:outline-none focus:ring-2 focus:ring-[#C29B48]/60"
+                placeholder={ar ? 'ابحث عن خروف، عجل...' : 'Search livestock...'}
+                className="w-44 ps-9 pe-3 py-2 rounded-xl bg-white dark:bg-[#11241D] border border-[#E2DAC6] dark:border-[#1F3C30] text-xs focus:outline-none focus:ring-2 focus:ring-[#C29B48]/60"
               />
             </form>
+
+            {/* Compact Search button on tablet/laptop */}
+            <button
+              type="button"
+              onClick={() => navigate('catalog')}
+              title={ar ? 'بحث في المواشي' : 'Search Livestock'}
+              aria-label={ar ? 'بحث في المواشي' : 'Search Livestock'}
+              className="2xl:hidden hidden sm:inline-flex p-2 rounded-xl border border-[#E2DAC6] dark:border-[#1F3C30] bg-white dark:bg-[#11241D] text-[#0E3B2B] dark:text-[#E1C784] hover:bg-[#EFEADD] dark:hover:bg-[#163026] transition-colors"
+            >
+              <Search className="w-4 h-4" />
+            </button>
 
             <button
               type="button"
               onClick={toggleLanguage}
               title={ar ? 'Switch to English' : 'التبديل للعربية'}
-              className="p-2 sm:px-2.5 sm:py-2 rounded-xl border border-[#E2DAC6] dark:border-[#1F3C30] bg-white dark:bg-[#11241D] text-[#0E3B2B] dark:text-[#E1C784] text-xs font-black hover:bg-[#EFEADD] dark:hover:bg-[#163026] transition-colors inline-flex items-center gap-1"
+              className="p-2 sm:px-2.5 rounded-xl border border-[#E2DAC6] dark:border-[#1F3C30] bg-white dark:bg-[#11241D] text-[#0E3B2B] dark:text-[#E1C784] text-xs font-black hover:bg-[#EFEADD] dark:hover:bg-[#163026] transition-colors inline-flex items-center gap-1"
             >
               <Globe className="w-4 h-4" />
-              <span className="hidden sm:inline">{ar ? 'EN' : 'عربي'}</span>
+              <span className="hidden md:inline">{ar ? 'EN' : 'ع'}</span>
             </button>
 
             <button
@@ -188,20 +200,20 @@ export const Navbar: React.FC = () => {
               )}
             </button>
 
-            <div className="hidden sm:block">
+            <div className="hidden sm:block shrink-0">
               <AccountMenu />
             </div>
 
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0E3B2B] dark:bg-[#C29B48] text-[#F7F5EE] dark:text-[#09261C] font-bold text-sm hover:opacity-95 transition-opacity shadow-sm"
+              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0E3B2B] dark:bg-[#C29B48] text-[#F7F5EE] dark:text-[#09261C] font-bold text-xs sm:text-sm hover:opacity-95 transition-opacity shadow-sm whitespace-nowrap shrink-0"
               aria-label={ar ? 'فتح سلة الحجز' : 'Open Cart'}
             >
               <ShoppingBag className="w-4 h-4" />
-              <span className="hidden sm:inline">{ar ? 'الحجز' : 'Order'}</span>
+              <span className="hidden sm:inline">{ar ? 'الحجز' : 'Cart'}</span>
               {cartCount > 0 && (
-                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#C29B48] dark:bg-[#0E3B2B] text-[#09261C] dark:text-[#F7F5EE] text-xs font-black flex items-center justify-center">
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#C29B48] dark:bg-[#0E3B2B] text-[#09261C] dark:text-[#F7F5EE] text-[10px] font-black flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -210,7 +222,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileOpen(o => !o)}
-              className="xl:hidden p-2 rounded-xl border border-[#E2DAC6] dark:border-[#1F3C30] bg-white dark:bg-[#11241D] text-[#0E3B2B] dark:text-[#F7F5EE]"
+              className="lg:hidden p-2 rounded-xl border border-[#E2DAC6] dark:border-[#1F3C30] bg-white dark:bg-[#11241D] text-[#0E3B2B] dark:text-[#F7F5EE]"
               aria-label={ar ? 'القائمة' : 'Menu'}
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -220,7 +232,7 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="xl:hidden border-t border-[#E2DAC6] dark:border-[#1F3C30] bg-[#FAF8F3] dark:bg-[#0B1A15] px-4 py-4 space-y-3">
+          <div className="lg:hidden border-t border-[#E2DAC6] dark:border-[#1F3C30] bg-[#FAF8F3] dark:bg-[#0B1A15] px-4 py-4 space-y-3">
             <form onSubmit={handleSearch} className="relative">
               <Search className="w-4 h-4 text-[#667971] absolute start-3 top-1/2 -translate-y-1/2" />
               <input
