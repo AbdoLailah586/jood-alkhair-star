@@ -623,7 +623,7 @@ export const ProductDetails: React.FC = () => {
                 onClick={() => (listingReturn && ['catalog', 'wishlist', 'deals', 'recent'].includes(listingReturn.tab) ? handleBackToCatalog() : navigate('catalog'))}
                 className="hover:text-amber-700 font-semibold transition-colors"
               >
-                {language === 'ar' ? 'الهواتف والإكسسوارات' : 'Phones & Accessories'}
+                {language === 'ar' ? 'المواشي والأضاحي' : 'Livestock & Udhiyah'}
               </button>
               <span className="text-slate-400">/</span>
               {product.brand && (
@@ -745,7 +745,7 @@ export const ProductDetails: React.FC = () => {
                           {...(idx === selectedImage ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
                           decoding="async"
                           draggable={false}
-                          className={`w-full h-full object-contain p-4 mix-blend-multiply transition-transform duration-200 will-change-transform ${
+                          className={`w-full h-full object-cover transition-transform duration-200 will-change-transform ${
                             selectedImage === idx && isZooming ? 'scale-125' : 'scale-100'
                           }`}
                           style={
@@ -967,7 +967,7 @@ export const ProductDetails: React.FC = () => {
                 <p className="text-[11px] text-slate-600">
                   {hasWarranty
                     ? (language === 'ar'
-                      ? 'تأكد من الملحقات والضمان والتوافق مع المحل قبل الشراء.'
+                      ? 'مفحوص بيطرياً ومستوفٍ للشروط الشرعية — تأكد من خيار التجهيز وفئة الوزن قبل الحجز.'
                       : 'Confirm included items, warranty and compatibility with the store before buying.')
                     : (language === 'ar'
                       ? 'تأكد من الملحقات والتوافق مع المحل قبل الشراء.'
@@ -983,7 +983,7 @@ export const ProductDetails: React.FC = () => {
                   <span>
                     {!isOutOfStock
                       ? (language === 'ar'
-                          ? `متوفر في المخزون: ${product.stock} قطعة`
+                          ? `متوفر من الدفعة الحالية: ${product.stock} رأس / باقة`
                           : `In stock: ${product.stock} units`)
                       : outOfStockMode === 'whatsapp_inquiry'
                         ? (language === 'ar'
@@ -1221,7 +1221,7 @@ export const ProductDetails: React.FC = () => {
                 <p className="text-[11px] text-slate-600 font-medium">
                   {hasWarranty
                     ? (language === 'ar'
-                      ? 'تأكد من الملحقات والضمان والتوافق مع المحل قبل الشراء.'
+                      ? 'مفحوص بيطرياً ومستوفٍ للشروط الشرعية — تأكد من خيار التجهيز وفئة الوزن قبل الحجز.'
                       : 'Confirm included items, warranty and compatibility with the store before buying.')
                     : (language === 'ar'
                       ? 'تأكد من الملحقات والتوافق مع المحل قبل الشراء.'
@@ -1274,7 +1274,7 @@ export const ProductDetails: React.FC = () => {
                 {product.available_colors && product.available_colors.length > 0 && (
                   <div className={`${product.model_variants?.length ? 'pt-3 border-t border-slate-200/80' : ''} space-y-2`}>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-700">{language === 'ar' ? 'اللون:' : 'Color:'}</span>
+                      <span className="font-bold text-slate-700">{language === 'ar' ? 'خيار التجهيز:' : 'Preparation option:'}</span>
                       {selectedColor && (
                         <strong className="text-slate-900 font-extrabold px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200">
                           {selectedColor}
@@ -1314,7 +1314,7 @@ export const ProductDetails: React.FC = () => {
                 {product.available_storages && product.available_storages.length > 0 && (
                   <div className={`${(product.model_variants?.length || product.available_colors?.length) ? 'pt-3 border-t border-slate-200/80' : ''} space-y-2`}>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-700">{language === 'ar' ? 'سعة التخزين:' : 'Storage capacity:'}</span>
+                      <span className="font-bold text-slate-700">{language === 'ar' ? 'فئة الوزن:' : 'Weight tier:'}</span>
                       {selectedStorage && (
                         <strong className="text-slate-900 font-extrabold px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 font-outfit">
                           {selectedStorage}
@@ -1373,7 +1373,7 @@ export const ProductDetails: React.FC = () => {
                 <span className="w-7 h-7 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center">
                   <Info className="w-4 h-4 text-amber-700" />
                 </span>
-                <h3 className="text-sm font-black text-slate-900">{language === 'ar' ? 'عن هذه السلعة' : 'About this item'}</h3>
+                <h3 className="text-sm font-black text-slate-900">{language === 'ar' ? 'عن هذا العرض' : 'About this offer'}</h3>
               </div>
               <ul className="space-y-2 text-xs text-slate-700 leading-relaxed list-none">
                 {enriched.about_item.map((bullet, idx) => {
@@ -1433,7 +1433,7 @@ export const ProductDetails: React.FC = () => {
                     </p>
                     <div className="text-[11px] text-slate-600 flex items-center gap-1 pt-0.5">
                       <span>{language === 'ar' ? 'التوصيل إلى:' : 'Deliver to:'}</span>
-                      <strong className="text-slate-900">{language === 'ar' ? 'مصر (كافة المحافظات)' : 'Egypt (All Governorates)'}</strong>
+                      <strong className="text-slate-900">{language === 'ar' ? 'السعودية وكافة دول الخليج' : 'Saudi Arabia & GCC'}</strong>
                     </div>
                   </div>
                 </div>
@@ -1454,7 +1454,7 @@ export const ProductDetails: React.FC = () => {
                   <span>
                     {!isOutOfStock
                       ? (language === 'ar'
-                          ? `متوفر في المخزون: ${product.stock} قطعة — جاهز للشحن`
+                          ? `متوفر من الدفعة الحالية: ${product.stock} رأس / باقة — جاهز للحجز`
                           : `In stock: ${product.stock} units — ready to ship`)
                       : outOfStockMode === 'whatsapp_inquiry'
                         ? (language === 'ar'
